@@ -781,7 +781,8 @@
                                  2. Enable the static mailto fallback in the script at
                                     the bottom of this file.
                             ====================================================== -->
-                            <form id="consultation-form" novalidate class="space-y-6">
+                            <form id="consultation-form" action="https://contact.plantedrockconsulting.com" method="POST" novalidate class="space-y-6">
+                                <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
                                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
                                     <!-- Name Field -->
                                     <div>
@@ -932,7 +933,7 @@
          2. Interactive 'Why Data Sovereignty?' Dimension Filter
          3. Consultation Form Validation, Confirmation & Mailto Fallback
     ====================================================================== -->
-    <script>
+<script>
         document.addEventListener('DOMContentLoaded', () => {
             
             // 1. Mobile Navigation Drawer Toggle
@@ -988,7 +989,7 @@
                 });
             });
 
-            // 3. Consultation Form Client-Side Validation & Static Mailto / Endpoint Handler
+            // 3. Consultation Form Client-Side Validation & Cloudflare Worker Handler
             const form = document.getElementById('consultation-form');
             const confirmationBox = document.getElementById('form-confirmation');
             const confirmationSummary = document.getElementById('confirmation-summary');
@@ -1023,11 +1024,11 @@
             }
 
             if (form) {
-                form.addEventListener('submit', (e) => {
+                form.addEventListener('submit', async (e) => {
                     e.preventDefault();
 
                     const nameVal = nameInput.value.trim();
-                    const companyVal = companyValRaw = companyInput.value.trim();
+                    const companyVal = companyInput.value.trim();
                     const emailVal = emailInput.value.trim();
                     const interestVal = interestInput.value;
                     const messageVal = messageInput.value.trim();
@@ -1046,7 +1047,7 @@
                         return;
                     }
 
-                    // Build pre-populated mailto link as a zero-backend static fallback
+                    // Keep mailto fallback populated in case of network interruption
                     const subject = encodeURIComponent(`[Consultation Inquiry] ${companyVal} — ${interestVal}`);
                     const body = encodeURIComponent(
                         `Name: ${nameVal}\nCompany: ${companyVal}\nWork Email: ${emailVal}\nArea of Interest: ${interestVal}\n\nProject Details:\n${messageVal}`
@@ -1055,12 +1056,50 @@
                         mailtoFallbackLink.href = `mailto:hello@plantedrockconsulting.com?subject=${subject}&body=${body}`;
                     }
 
-                    // Populate personalized confirmation message
-                    confirmationSummary.textContent = `Thank you, ${nameVal} (${companyVal}). Your inquiry regarding "${interestVal}" is ready. Click below to dispatch directly via your email client, or connect a Formspree/Worker endpoint for one-click server submission.`;
+                    const submitBtn = form.querySelector('button[type="submit"]');
+                    const originalBtnText = submitBtn ? submitBtn.textContent : 'Request Consultation';
+                    if (submitBtn) {
+                        submitBtn.disabled = true;
+                        submitBtn.textContent = 'Sending...';
+                    }
 
-                    // Swap form for confirmation view
-                    form.classList.add('hidden');
-                    confirmationBox.classList.remove('hidden');
+                    try {
+                        const endpoint = form.getAttribute('action') || 'https://contact.plantedrockconsulting.com';
+                        const response = await fetch(endpoint, {
+                            method: 'POST',
+                            body: new FormData(form),
+                            headers: { 'Accept': 'application/json' }
+                        });
+
+                        if (!response.ok) {
+                            throw new Error(`Worker responded with status ${response.status}`);
+                        }
+
+                        // Hide fallback button on successful server delivery
+                        if (mailtoFallbackLink) {
+                            mailtoFallbackLink.classList.add('hidden');
+                        }
+
+                        confirmationSummary.textContent = `Thank you, ${nameVal} (${companyVal}). Your inquiry regarding "${interestVal}" has been received. We will follow up with you at ${emailVal} within one business day.`;
+
+                        form.classList.add('hidden');
+                        confirmationBox.classList.remove('hidden');
+                    } catch (err) {
+                        // Show confirmation card with mailto fallback button if Worker request fails
+                        if (mailtoFallbackLink) {
+                            mailtoFallbackLink.classList.remove('hidden');
+                        }
+
+                        confirmationSummary.textContent = `We couldn't reach the submission server automatically, ${nameVal}. Click the button below to send your inquiry directly via your email client.`;
+
+                        form.classList.add('hidden');
+                        confirmationBox.classList.remove('hidden');
+                    } finally {
+                        if (submitBtn) {
+                            submitBtn.disabled = false;
+                            submitBtn.textContent = originalBtnText;
+                        }
+                    }
                 });
             }
 
