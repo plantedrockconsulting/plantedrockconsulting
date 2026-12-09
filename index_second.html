@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planted Rock Consulting, LLC | Open-Source IT &amp; Data Ownership in Raleigh, NC</title>
+    <meta name="description" content="Raleigh-based IT consulting firm helping Research Triangle small and midsize businesses adopt open-source solutions, on-premises or hybrid cloud systems, and true data ownership—with clear, project-based deliverables.">
+    <link rel="canonical" href="https://plantedrockconsulting.com">
+    
+    <!-- OpenGraph Metadata -->
+    <meta property="og:title" content="Planted Rock Consulting, LLC | Open-Source IT &amp; Data Ownership">
+    <meta property="og:description" content="Practical, project-based IT consulting for Raleigh, Durham, Chapel Hill, and RTP businesses. Own your data, lower recurring software costs, and build on open-source foundations.">
+    <meta property="og:url" content="https://plantedrockconsulting.com">
+    <meta property="og:type" content="website">
+    
+    <!-- Google Fonts: Plus Jakarta Sans for headings, Inter for clean body copy, JetBrains Mono for subtle accents -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tailwind Custom Configuration for Planted Rock "Bedrock & Forest" Palette -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        bedrock: {
+                            950: '#121A1D', // Deepest Granite Shadow
+                            900: '#182226', // Primary Slate-Granite
+                            800: '#1E2B30', // Elevated Granite Surface
+                            700: '#2A3B42', // Structural Border Slate
+                            600: '#3D535C',
+                        },
+                        pine: {
+                            900: '#132A24',
+                            800: '#1B3B32', // Deep Forest / Pine Green
+                            700: '#244F43',
+                            600: '#2E6656',
+                            100: '#E3EFEA',
+                            50:  '#F2F7F5',
+                        },
+                        sandstone: {
+                            50:  '#F8F7F4', // Warm Limestone Canvas
+                            100: '#EFECE6', // Warm Sandstone Section Fill
+                            200: '#E2DDD3', // Subtle Warm Border
+                        },
+                        copper: {
+                            500: '#C86D2D', // Grounded Copper Accent
+                            600: '#AD5A20',
+                            400: '#DC8344',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-sandstone-50 text-slate-800 font-sans antialiased selection:bg-bedrock-900 selection:text-white">
+
+    <!-- =====================================================================
+         1. STICKY NAVIGATION BAR
+    ====================================================================== -->
+    <header class="sticky top-0 z-50 bg-sandstone-50/95 backdrop-blur-md border-b border-sandstone-200 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                
+                <!-- Brand Logo: Faceted Granite Monolith Motif -->
+                <a href="#" class="flex items-center gap-3.5 group focus:outline-none">
+                    <div class="w-10 h-10 rounded-xl bg-bedrock-900 border border-bedrock-700 flex items-center justify-center text-white shadow-sm group-hover:bg-bedrock-800 transition-colors">
+                        <svg class="w-6 h-6" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <!-- Faceted Bedrock / Granite Monolith Polygon -->
+                            <path d="M16 4L25.5 10.5L23.5 24.5H8.5L6.5 10.5L16 4Z" stroke="#E3EFEA" stroke-width="1.75" stroke-linejoin="round"/>
+                            <!-- Internal Structural Facet Lines -->
+                            <path d="M16 4V15.5M16 15.5L25.5 10.5M16 15.5L6.5 10.5M16 15.5L21 24.5M16 15.5L11 24.5" stroke="#3D535C" stroke-width="1.25" stroke-linecap="round"/>
+                            <!-- Grounded Foundation Baseline -->
+                            <path d="M4.5 27.5H27.5" stroke="#C86D2D" stroke-width="2" stroke-linecap="round"/>
+                            <!-- Core Nodes -->
+                            <circle cx="16" cy="15.5" r="2" fill="#C86D2D"/>
+                            <circle cx="16" cy="4" r="1.5" fill="#E3EFEA"/>
+                        </svg>
+                    </div>
+                    <div class="flex flex-col">
+                        <div class="flex items-center gap-2">
+                            <span class="font-display font-bold text-lg tracking-tight text-bedrock-900 leading-none">Planted Rock Consulting</span>
+                            <span class="hidden sm:inline-block px-1.5 py-0.5 text-[10px] font-mono font-semibold uppercase tracking-wider bg-sandstone-100 text-bedrock-700 border border-sandstone-200 rounded">LLC</span>
+                        </div>
+                        <span class="text-[11px] font-mono uppercase tracking-wider text-pine-700 mt-1">Raleigh, NC</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center space-x-8" aria-label="Main Navigation">
+                    <a href="#services" class="text-sm font-medium text-slate-600 hover:text-bedrock-900 transition-colors">Services</a>
+                    <a href="#ownership" class="text-sm font-medium text-slate-600 hover:text-bedrock-900 transition-colors">Why Own Your IT</a>
+                    <a href="#approach" class="text-sm font-medium text-slate-600 hover:text-bedrock-900 transition-colors">How We Work</a>
+                    <a href="#about" class="text-sm font-medium text-slate-600 hover:text-bedrock-900 transition-colors">About</a>
+                    <a href="#contact" class="text-sm font-medium text-slate-600 hover:text-bedrock-900 transition-colors">Contact</a>
+                </nav>
+
+                <!-- Desktop CTA + Mobile Hamburger Button -->
+                <div class="flex items-center gap-3">
+                    <a href="#contact" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold text-white bg-pine-800 hover:bg-pine-700 rounded-xl shadow-sm transition-all">
+                        Schedule a Consultation
+                    </a>
+                    <button id="mobile-menu-btn" type="button" class="md:hidden p-2.5 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-sandstone-100 focus:outline-none" aria-expanded="false" aria-controls="mobile-menu" aria-label="Toggle Menu">
+                        <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                        <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden bg-sandstone-50 border-b border-sandstone-200 px-4 pt-2 pb-6 space-y-2">
+            <a href="#services" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 hover:bg-sandstone-100">Services</a>
+            <a href="#ownership" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 hover:bg-sandstone-100">Why Own Your IT</a>
+            <a href="#approach" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 hover:bg-sandstone-100">How We Work</a>
+            <a href="#about" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 hover:bg-sandstone-100">About</a>
+            <a href="#contact" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 hover:bg-sandstone-100">Contact</a>
+            <div class="pt-2">
+                <a href="#contact" class="mobile-nav-link block w-full text-center px-5 py-3 text-base font-semibold text-white bg-pine-800 hover:bg-pine-700 rounded-xl">
+                    Schedule a Consultation
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- =====================================================================
+             2. HERO SECTION
+             Clear value proposition for SMB owners: practical open-source,
+             on-prem & hybrid cloud solutions with deliverable-based consulting.
+        ====================================================================== -->
+        <section class="relative overflow-hidden bg-bedrock-950 text-white pt-16 pb-20 sm:pt-24 sm:pb-28 lg:pt-28 lg:pb-32">
+            <!-- Subtle Geometric Granite Motif Overlay -->
+            <div class="absolute inset-0 pointer-events-none opacity-25" aria-hidden="true">
+                <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <pattern id="bedrock-grid" width="96" height="96" patternUnits="userSpaceOnUse">
+                            <path d="M 96 0 L 0 0 0 96" fill="none" stroke="#2A3B42" stroke-width="0.75"/>
+                            <path d="M 0 96 L 48 16 L 96 96 Z" fill="none" stroke="#244F43" stroke-width="0.6" stroke-dasharray="3 3"/>
+                            <circle cx="48" cy="16" r="2" fill="#C86D2D"/>
+                            <circle cx="0" cy="96" r="1.5" fill="#E3EFEA"/>
+                        </pattern>
+                    </defs>
+                    <rect width="100%" height="100%" fill="url(#bedrock-grid)"/>
+                </svg>
+            </div>
+            <!-- Deep Slate-to-Pine Radial Vignette -->
+            <div class="absolute inset-0 bg-gradient-to-br from-bedrock-950/75 via-bedrock-900/80 to-pine-900/75 pointer-events-none"></div>
+
+            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid lg:grid-cols-12 gap-12 items-center">
+                    
+                    <!-- Left Column: Core Headline & CTAs -->
+                    <div class="lg:col-span-7 space-y-8">
+                        <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[3.25rem] tracking-tight text-white leading-[1.15]">
+                            Practical IT Built on <span class="text-emerald-300">Solid Ground</span> for Triangle Businesses
+                        </h1>
+
+                        <p class="text-lg sm:text-xl text-slate-300 max-w-2xl leading-relaxed">
+                            Stop overpaying for bloated software subscriptions and rigid vendor contracts. Planted Rock Consulting helps small and midsize businesses design and deploy reliable open-source, on-premises, and hybrid cloud systems—delivered as clear, fixed-scope projects you completely own.
+                        </p>
+
+                        <!-- Dual Call-to-Action Buttons -->
+                        <div class="flex flex-col sm:flex-row gap-4 pt-2">
+                            <a href="#contact" class="inline-flex items-center justify-center px-7 py-4 text-base font-semibold text-white bg-copper-500 hover:bg-copper-600 rounded-xl shadow-lg shadow-black/30 transition-all">
+                                Schedule a Discovery Call
+                                <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                                </svg>
+                            </a>
+                            <a href="#services" class="inline-flex items-center justify-center px-7 py-4 text-base font-semibold text-white bg-bedrock-800/90 hover:bg-bedrock-700 border border-bedrock-600 rounded-xl transition-all">
+                                Explore Services
+                            </a>
+                        </div>
+
+                        <!-- Key Value Badges -->
+                        <div class="pt-6 border-t border-bedrock-800 grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-8 h-8 rounded-lg bg-pine-800/80 border border-pine-700 flex items-center justify-center text-emerald-300 shrink-0">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+                                </div>
+                                <span class="text-sm font-medium text-slate-200">Deliverable-Based Projects</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <div class="w-8 h-8 rounded-lg bg-pine-800/80 border border-pine-700 flex items-center justify-center text-copper-400 shrink-0">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                                </div>
+                                <span class="text-sm font-medium text-slate-200">Raleigh, NC Local</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <div class="w-8 h-8 rounded-lg bg-pine-800/80 border border-pine-700 flex items-center justify-center text-emerald-300 shrink-0">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 11V7a4 4 0 118 0m-4 8v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2z"/></svg>
+                                </div>
+                                <span class="text-sm font-medium text-slate-200">100% Client-Owned Systems</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Business Foundation Stack Card (Plain-English) -->
+                    <div class="lg:col-span-5">
+                        <div class="bg-bedrock-900/95 border border-bedrock-700 rounded-2xl p-6 sm:p-8 shadow-2xl backdrop-blur-sm">
+                            <div class="flex items-center justify-between border-b border-bedrock-800 pb-4 mb-6">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
+                                    <span class="w-3 h-3 rounded-full bg-copper-500/90"></span>
+                                    <span class="w-3 h-3 rounded-full bg-emerald-500/80"></span>
+                                </div>
+                                <span class="text-xs font-mono text-slate-400">Your Business IT Blueprint</span>
+                            </div>
+
+                            <!-- Visual 3-Pillar Business Stack -->
+                            <div class="space-y-3.5 text-xs sm:text-sm">
+                                <div class="p-4 rounded-xl bg-bedrock-950 border border-bedrock-700/90 flex items-start justify-between gap-3">
+                                    <div>
+                                        <span class="font-mono text-copper-400 block text-[11px] uppercase tracking-wider">03 // Everyday Business Tools</span>
+                                        <span class="text-slate-100 font-medium block mt-1">File sharing, team collaboration, and internal apps without steep per-user monthly fees.</span>
+                                    </div>
+                                    <span class="px-2 py-0.5 rounded bg-pine-900 text-emerald-300 border border-pine-700 text-[11px] font-mono shrink-0">Flexible</span>
+                                </div>
+
+                                <div class="flex justify-center">
+                                    <div class="h-3 w-px bg-bedrock-600"></div>
+                                </div>
+
+                                <div class="p-4 rounded-xl bg-bedrock-950 border border-bedrock-700/90 flex items-start justify-between gap-3">
+                                    <div>
+                                        <span class="font-mono text-copper-400 block text-[11px] uppercase tracking-wider">02 // Security &amp; Access Control</span>
+                                        <span class="text-slate-100 font-medium block mt-1">Simple single-login access, protected remote connections, and automatic encrypted backups.</span>
+                                    </div>
+                                    <span class="px-2 py-0.5 rounded bg-pine-900 text-emerald-300 border border-pine-700 text-[11px] font-mono shrink-0">Protected</span>
+                                </div>
+
+                                <div class="flex justify-center">
+                                    <div class="h-3 w-px bg-bedrock-600"></div>
+                                </div>
+
+                                <div class="p-4 rounded-xl bg-bedrock-950 border border-copper-500/50 flex items-start justify-between gap-3">
+                                    <div>
+                                        <span class="font-mono text-copper-400 block text-[11px] uppercase tracking-wider">01 // Open-Source &amp; Hybrid Foundation</span>
+                                        <span class="text-slate-100 font-medium block mt-1">Proven open-source software running on your office servers, private cloud, or a mix of both.</span>
+                                    </div>
+                                    <span class="px-2 py-0.5 rounded bg-copper-500/20 text-copper-400 border border-copper-500/40 text-[11px] font-mono shrink-0">No Lock-In</span>
+                                </div>
+                            </div>
+
+                            <div class="mt-6 pt-4 border-t border-bedrock-800 flex items-center justify-between text-xs text-slate-400">
+                                <span>Built, documented &amp; handed over to you</span>
+                                <span class="font-mono text-copper-400 font-semibold">Own Your Data.</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             3. CORE SERVICES GRID (4 CARDS)
+             Written in clear business language focused on open-source,
+             on-prem/hybrid cloud, and project-based deliverables.
+        ====================================================================== -->
+        <section id="services" class="py-20 sm:py-28 bg-sandstone-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <!-- Section Header -->
+                <div class="max-w-3xl">
+                    <span class="text-xs font-mono font-semibold uppercase tracking-widest text-copper-600">How We Help</span>
+                    <h2 class="mt-2 font-display font-bold text-3xl sm:text-4xl text-bedrock-900 tracking-tight">
+                        Project-Based IT Solutions Built for Growing Businesses
+                    </h2>
+                    <p class="mt-4 text-lg text-slate-600 leading-relaxed">
+                        We aren't a managed service provider trying to lock you into an endless monthly support contract. We partner with you on focused projects with clear deliverables—so your business gets modern, dependable systems and full control when the work is done.
+                    </p>
+                </div>
+
+                <!-- 4-Card Responsive Grid -->
+                <div class="mt-14 grid grid-cols-1 md:grid-cols-2 gap-8">
+                    
+                    <!-- Service 1: Open-Source Business Systems -->
+                    <article class="bg-white rounded-2xl p-8 border border-sandstone-200 shadow-sm hover:shadow-md hover:border-pine-700/50 transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-xl bg-pine-50 border border-pine-100 text-pine-800 flex items-center justify-center mb-6">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01"/>
+                                </svg>
+                            </div>
+                            <h3 class="font-display font-bold text-xl text-bedrock-900">
+                                Open-Source Business Systems &amp; Modernization
+                            </h3>
+                            <p class="mt-3 text-slate-600 leading-relaxed">
+                                Replace costly, per-seat software licenses with mature, enterprise-grade open-source alternatives. We design and set up reliable servers, internal tools, and automated workflows that lower your annual software overhead.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-sandstone-100 text-xs font-medium text-pine-800">
+                            Deliverable: Configured, production-ready system &amp; setup guide
+                        </div>
+                    </article>
+
+                    <!-- Service 2: On-Premises & Hybrid Cloud Deployment -->
+                    <article class="bg-white rounded-2xl p-8 border border-sandstone-200 shadow-sm hover:shadow-md hover:border-pine-700/50 transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-xl bg-pine-50 border border-pine-100 text-pine-800 flex items-center justify-center mb-6">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"/>
+                                </svg>
+                            </div>
+                            <h3 class="font-display font-bold text-xl text-bedrock-900">
+                                On-Premises &amp; Hybrid Cloud Architecture
+                            </h3>
+                            <p class="mt-3 text-slate-600 leading-relaxed">
+                                Keep your sensitive company files and customer records in-house—or combine local office servers with private cloud hosting for the best of both worlds. We deploy private file storage, team collaboration hubs, and reliable backups you control.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-sandstone-100 text-xs font-medium text-pine-800">
+                            Deliverable: Turnkey private storage, cloud setup &amp; backup verification
+                        </div>
+                    </article>
+
+                    <!-- Service 3: Software Cost & Vendor Lock-In Assessments -->
+                    <article class="bg-white rounded-2xl p-8 border border-sandstone-200 shadow-sm hover:shadow-md hover:border-pine-700/50 transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-xl bg-pine-50 border border-pine-100 text-pine-800 flex items-center justify-center mb-6">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/>
+                                </svg>
+                            </div>
+                            <h3 class="font-display font-bold text-xl text-bedrock-900">
+                                Software Spend Audits &amp; Migration Roadmaps
+                            </h3>
+                            <p class="mt-3 text-slate-600 leading-relaxed">
+                                Uncover overlapping subscriptions, rising renewal fees, and platforms that hold your business data hostage. We evaluate your 3-year costs and deliver a clear, step-by-step plan to transition to open, portable tools without disrupting daily operations.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-sandstone-100 text-xs font-medium text-pine-800">
+                            Deliverable: 3-year cost comparison &amp; phased migration plan
+                        </div>
+                    </article>
+
+                    <!-- Service 4: Practical Security, Backups & IT Roadmapping -->
+                    <article class="bg-white rounded-2xl p-8 border border-sandstone-200 shadow-sm hover:shadow-md hover:border-pine-700/50 transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-xl bg-pine-50 border border-pine-100 text-pine-800 flex items-center justify-center mb-6">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                                </svg>
+                            </div>
+                            <h3 class="font-display font-bold text-xl text-bedrock-900">
+                                Security Hardening &amp; Disaster Recovery Setup
+                            </h3>
+                            <p class="mt-3 text-slate-600 leading-relaxed">
+                                Protect your business from ransomware, accidental deletion, and unauthorized access without unnecessary complexity. We implement streamlined staff logins, secure office-to-remote networking, and automated, tested backup recovery.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-sandstone-100 text-xs font-medium text-pine-800">
+                            Deliverable: Hardened network, tested recovery drill &amp; plain-English runbook
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             4. 'WHY OWN YOUR IT & DATA?' INTERACTIVE COMPARISON SECTION
+             Plain-English comparison for business owners evaluating rented
+             SaaS subscriptions vs. owned open-source / hybrid infrastructure.
+        ====================================================================== -->
+        <section id="ownership" class="py-20 sm:py-28 bg-sandstone-100 border-y border-sandstone-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div class="text-center max-w-3xl mx-auto">
+                    <span class="text-xs font-mono font-semibold uppercase tracking-widest text-copper-600">Smart Business Foundation</span>
+                    <h2 class="mt-2 font-display font-bold text-3xl sm:text-4xl text-bedrock-900 tracking-tight">
+                        Why Data Ownership &amp; Open Source Matter
+                    </h2>
+                    <p class="mt-4 text-lg text-slate-600">
+                        Relying entirely on closed software subscriptions leaves your business vulnerable to annual price increases, surprise policy changes, and locked-in files. Compare the difference:
+                    </p>
+                </div>
+
+                <!-- Interactive Filter Pills -->
+                <div class="mt-10 flex flex-wrap justify-center gap-2 sm:gap-3" role="tablist" aria-label="Comparison Dimensions">
+                    <button type="button" data-filter="all" class="comp-tab active px-4 py-2 rounded-xl text-sm font-semibold bg-bedrock-900 text-white shadow-sm transition-all">
+                        All Benefits
+                    </button>
+                    <button type="button" data-filter="cost" class="comp-tab px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-700 hover:bg-sandstone-50 border border-sandstone-200 transition-all">
+                        Predictable Costs
+                    </button>
+                    <button type="button" data-filter="control" class="comp-tab px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-700 hover:bg-sandstone-50 border border-sandstone-200 transition-all">
+                        True Data Ownership
+                    </button>
+                    <button type="button" data-filter="continuity" class="comp-tab px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-700 hover:bg-sandstone-50 border border-sandstone-200 transition-all">
+                        Business Continuity
+                    </button>
+                    <button type="button" data-filter="security" class="comp-tab px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-700 hover:bg-sandstone-50 border border-sandstone-200 transition-all">
+                        Privacy &amp; Security
+                    </button>
+                </div>
+
+                <!-- Side-by-Side Comparison Cards -->
+                <div class="mt-10 grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+                    
+                    <!-- Left Card: Rented Software & Vendor Lock-In -->
+                    <div class="bg-white rounded-2xl border border-sandstone-200 p-6 sm:p-8 shadow-sm flex flex-col">
+                        <div class="flex items-center justify-between pb-5 border-b border-sandstone-100">
+                            <div>
+                                <span class="text-xs font-mono uppercase tracking-wider text-slate-400">Shifting Sand</span>
+                                <h3 class="font-display font-bold text-xl text-slate-800 mt-0.5">All-Rented Software Subscriptions</h3>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-rose-50 text-rose-700 text-xs font-semibold border border-rose-200/70">Vendor Lock-In</span>
+                        </div>
+
+                        <div class="mt-6 space-y-5 flex-1">
+                            <div data-dimension="cost" class="comp-row p-4 rounded-xl bg-sandstone-50 border border-sandstone-200/80 transition-all">
+                                <div class="flex items-center gap-2 text-sm font-bold text-slate-800">
+                                    <span class="text-rose-500">✕</span> Predictable Costs
+                                </div>
+                                <p class="mt-1.5 text-sm text-slate-600 leading-relaxed">
+                                    Per-user monthly licensing grows every time you hire. Annual renewal hikes (10–25%) and extra storage fees steadily eat into your bottom line.
+                                </p>
+                            </div>
+
+                            <div data-dimension="control" class="comp-row p-4 rounded-xl bg-sandstone-50 border border-sandstone-200/80 transition-all">
+                                <div class="flex items-center gap-2 text-sm font-bold text-slate-800">
+                                    <span class="text-rose-500">✕</span> True Data Ownership
+                                </div>
+                                <p class="mt-1.5 text-sm text-slate-600 leading-relaxed">
+                                    Proprietary file formats make it painful to leave, while shifting terms of service can expose your business documents to third-party AI training.
+                                </p>
+                            </div>
+
+                            <div data-dimension="continuity" class="comp-row p-4 rounded-xl bg-sandstone-50 border border-sandstone-200/80 transition-all">
+                                <div class="flex items-center gap-2 text-sm font-bold text-slate-800">
+                                    <span class="text-rose-500">✕</span> Business Continuity
+                                </div>
+                                <p class="mt-1.5 text-sm text-slate-600 leading-relaxed">
+                                    If a vendor suffers a major outage, discontinues a product after a buyout, or forces a workflow change overnight, your business has no say.
+                                </p>
+                            </div>
+
+                            <div data-dimension="security" class="comp-row p-4 rounded-xl bg-sandstone-50 border border-sandstone-200/80 transition-all">
+                                <div class="flex items-center gap-2 text-sm font-bold text-slate-800">
+                                    <span class="text-rose-500">✕</span> Privacy &amp; Security
+                                </div>
+                                <p class="mt-1.5 text-sm text-slate-600 leading-relaxed">
+                                    Your data sits on shared public servers, and essential protections—like single sign-on and detailed activity logs—are often locked behind expensive "Enterprise" plans.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Card: Planted Rock Open-Source & Hybrid Foundation -->
+                    <div class="bg-bedrock-900 text-white rounded-2xl border border-bedrock-700 p-6 sm:p-8 shadow-xl flex flex-col relative overflow-hidden">
+                        <div class="flex items-center justify-between pb-5 border-b border-bedrock-800">
+                            <div>
+                                <span class="text-xs font-mono uppercase tracking-wider text-copper-400">Solid Ground</span>
+                                <h3 class="font-display font-bold text-xl text-white mt-0.5">Owned Open-Source &amp; Hybrid IT</h3>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-pine-800 text-emerald-300 text-xs font-semibold border border-pine-600">Client-Owned</span>
+                        </div>
+
+                        <div class="mt-6 space-y-5 flex-1">
+                            <div data-dimension="cost" class="comp-row p-4 rounded-xl bg-bedrock-950/85 border border-bedrock-700/90 transition-all">
+                                <div class="flex items-center gap-2 text-sm font-bold text-emerald-300">
+                                    <span>✓</span> Predictable Costs
+                                </div>
+                                <p class="mt-1.5 text-sm text-slate-300 leading-relaxed">
+                                    Pay for straightforward server capacity rather than per-employee software taxes. Add new team members without triggering sudden subscription jumps.
+                                </p>
+                            </div>
+
+                            <div data-dimension="control" class="comp-row p-4 rounded-xl bg-bedrock-950/85 border border-bedrock-700/90 transition-all">
+                                <div class="flex items-center gap-2 text-sm font-bold text-emerald-300">
+                                    <span>✓</span> True Data Ownership
+                                </div>
+                                <p class="mt-1.5 text-sm text-slate-300 leading-relaxed">
+                                    Built on open, industry-standard formats. Your files and databases live on hardware or private cloud servers you control—and can be moved anytime.
+                                </p>
+                            </div>
+
+                            <div data-dimension="continuity" class="comp-row p-4 rounded-xl bg-bedrock-950/85 border border-bedrock-700/90 transition-all">
+                                <div class="flex items-center gap-2 text-sm font-bold text-emerald-300">
+                                    <span>✓</span> Business Continuity
+                                </div>
+                                <p class="mt-1.5 text-sm text-slate-300 leading-relaxed">
+                                    No outside vendor can hold your records hostage, force an unwanted redesign, or pull the plug on the tools your staff relies on every day.
+                                </p>
+                            </div>
+
+                            <div data-dimension="security" class="comp-row p-4 rounded-xl bg-bedrock-950/85 border border-bedrock-700/90 transition-all">
+                                <div class="flex items-center gap-2 text-sm font-bold text-emerald-300">
+                                    <span>✓</span> Privacy &amp; Security
+                                </div>
+                                <p class="mt-1.5 text-sm text-slate-300 leading-relaxed">
+                                    Trusted, community-vetted open-source software running in your own dedicated environment—with strong access controls, encryption, and backups built in from day one.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             5. ENGAGEMENT MODEL / PROCESS (3-STEP HORIZONTAL FLOW)
+             Emphasizes fixed-scope consulting deliverables and clean handoff,
+             NOT ongoing managed support contracts.
+        ====================================================================== -->
+        <section id="approach" class="py-20 sm:py-28 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div class="max-w-3xl">
+                    <span class="text-xs font-mono font-semibold uppercase tracking-widest text-copper-600">Our Consulting Process</span>
+                    <h2 class="mt-2 font-display font-bold text-3xl sm:text-4xl text-bedrock-900 tracking-tight">
+                        Clear Deliverables—No Endless Retainers
+                    </h2>
+                    <p class="mt-4 text-lg text-slate-600 leading-relaxed">
+                        True independence means you are never locked into your consultant either. Every engagement has a defined scope, tangible deliverables, and a clean handoff with plain-English documentation so your team stays in the driver's seat.
+                    </p>
+                </div>
+
+                <!-- 3-Step Horizontal Flow -->
+                <div class="mt-14 grid grid-cols-1 lg:grid-cols-3 gap-8 relative">
+                    
+                    <!-- Step 01: Assessment & Cost Review -->
+                    <div class="relative bg-sandstone-50 rounded-2xl p-8 border border-sandstone-200">
+                        <div class="flex items-center justify-between mb-6">
+                            <span class="font-mono text-sm font-bold px-3 py-1 rounded-lg bg-bedrock-900 text-white">01</span>
+                            <span class="text-xs font-mono text-slate-500 uppercase">Step 1 // Assessment</span>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-bedrock-900">
+                            IT &amp; Software Spend Review
+                        </h3>
+                        <p class="mt-3 text-slate-600 text-sm sm:text-base leading-relaxed">
+                            We review your current software subscriptions, servers, cloud bills, and backup routines—identifying where you're overpaying and where your business data is at risk.
+                        </p>
+                        <ul class="mt-5 pt-5 border-t border-sandstone-200 space-y-2 text-sm text-slate-700">
+                            <li class="flex items-center gap-2"><span class="text-pine-700 font-bold">•</span> Subscription &amp; hardware cost review</li>
+                            <li class="flex items-center gap-2"><span class="text-pine-700 font-bold">•</span> Data storage &amp; backup checkup</li>
+                            <li class="flex items-center gap-2"><span class="text-pine-700 font-bold">•</span> Prioritized savings &amp; risk report</li>
+                        </ul>
+                    </div>
+
+                    <!-- Step 02: Practical Solution Blueprint -->
+                    <div class="relative bg-sandstone-50 rounded-2xl p-8 border border-sandstone-200">
+                        <div class="flex items-center justify-between mb-6">
+                            <span class="font-mono text-sm font-bold px-3 py-1 rounded-lg bg-pine-800 text-white">02</span>
+                            <span class="text-xs font-mono text-slate-500 uppercase">Step 2 // Blueprint</span>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-bedrock-900">
+                            Tailored System Blueprint
+                        </h3>
+                        <p class="mt-3 text-slate-600 text-sm sm:text-base leading-relaxed">
+                            We design a right-sized plan tailored to your team and budget—recommending proven open-source tools, on-premises or hybrid cloud hosting, and a smooth transition schedule.
+                        </p>
+                        <ul class="mt-5 pt-5 border-t border-sandstone-200 space-y-2 text-sm text-slate-700">
+                            <li class="flex items-center gap-2"><span class="text-pine-700 font-bold">•</span> Clear system &amp; network layout</li>
+                            <li class="flex items-center gap-2"><span class="text-pine-700 font-bold">•</span> Fixed project scope &amp; timeline</li>
+                            <li class="flex items-center gap-2"><span class="text-pine-700 font-bold">•</span> Zero-disruption migration plan</li>
+                        </ul>
+                    </div>
+
+                    <!-- Step 03: Build, Migration & Handover -->
+                    <div class="relative bg-sandstone-50 rounded-2xl p-8 border border-sandstone-200">
+                        <div class="flex items-center justify-between mb-6">
+                            <span class="font-mono text-sm font-bold px-3 py-1 rounded-lg bg-copper-500 text-white">03</span>
+                            <span class="text-xs font-mono text-slate-500 uppercase">Step 3 // Delivery</span>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-bedrock-900">
+                            Build, Migration &amp; Clean Handover
+                        </h3>
+                        <p class="mt-3 text-slate-600 text-sm sm:text-base leading-relaxed">
+                            We build and test your new environment, migrate your files safely, and hand over all passwords, admin accounts, and step-by-step guides—with optional follow-up check-ins only if you want them.
+                        </p>
+                        <ul class="mt-5 pt-5 border-t border-sandstone-200 space-y-2 text-sm text-slate-700">
+                            <li class="flex items-center gap-2"><span class="text-copper-600 font-bold">•</span> 100% ownership of accounts &amp; keys</li>
+                            <li class="flex items-center gap-2"><span class="text-copper-600 font-bold">•</span> Plain-English operations manual</li>
+                            <li class="flex items-center gap-2"><span class="text-copper-600 font-bold">•</span> Team walkthrough &amp; training session</li>
+                        </ul>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             6. LOCAL RALEIGH & TRIANGLE ABOUT SECTION
+        ====================================================================== -->
+        <section id="about" class="py-20 sm:py-28 bg-bedrock-950 text-white relative overflow-hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    
+                    <!-- Left Narrative Column -->
+                    <div class="lg:col-span-7 space-y-6">
+                        <span class="text-xs font-mono font-semibold uppercase tracking-widest text-copper-400">Rooted in Raleigh, North Carolina</span>
+                        <h2 class="font-display font-bold text-3xl sm:text-4xl text-white tracking-tight">
+                            Principal-Level IT Guidance for Research Triangle Small Businesses
+                        </h2>
+                        <p class="text-slate-300 text-lg leading-relaxed">
+                            Based in Raleigh, <strong class="text-white font-semibold">Planted Rock Consulting, LLC</strong> helps business owners, practice managers, and operations leaders across the Triangle build dependable, self-reliant IT systems without enterprise bloat.
+                        </p>
+                        
+                        <div class="p-5 rounded-xl bg-bedrock-900/90 border-l-4 border-copper-500 text-slate-300 leading-relaxed">
+                            <p>
+                                With deep enterprise Linux and open-source infrastructure experience, we translate complex technology into straightforward business solutions—helping local professional services, clinics, engineering firms, and growing SMBs lower recurring software costs and truly own their data.
+                            </p>
+                        </div>
+
+                        <!-- Local Triangle Anchor Cards -->
+                        <!-- <div class="pt-4 grid grid-cols-2 sm:grid-cols-4 gap-4">
+                            <div class="p-4 rounded-xl bg-bedrock-900 border border-bedrock-800">
+                                <div class="font-display font-bold text-xl text-emerald-300">Raleigh</div>
+                                <div class="text-xs text-slate-400 mt-1">Headquarters &amp; On-Site</div>
+                            </div>
+                            <div class="p-4 rounded-xl bg-bedrock-900 border border-bedrock-800">
+                                <div class="font-display font-bold text-xl text-emerald-300">Durham</div>
+                                <div class="text-xs text-slate-400 mt-1">Bull City &amp; Downtown</div>
+                            </div>
+                            <div class="p-4 rounded-xl bg-bedrock-900 border border-bedrock-800">
+                                <div class="font-display font-bold text-xl text-emerald-300">RTP</div>
+                                <div class="text-xs text-slate-400 mt-1">Research Triangle Park</div>
+                            </div>
+                            <div class="p-4 rounded-xl bg-bedrock-900 border border-bedrock-800">
+                                <div class="font-display font-bold text-xl text-emerald-300">Chapel Hill</div>
+                                <div class="text-xs text-slate-400 mt-1">&amp; Cary / Wake County</div>
+                            </div>
+                        </div> -->
+                    </div>
+
+                    <!-- Right Principles Card -->
+                    <div class="lg:col-span-5">
+                        <div class="bg-bedrock-900 border border-bedrock-700 rounded-2xl p-8 space-y-6 shadow-xl">
+                            <h3 class="font-display font-bold text-xl text-white border-b border-bedrock-800 pb-4">
+                                The Planted Rock Standard
+                            </h3>
+                            
+                            <div class="space-y-5">
+                                <div class="flex gap-4">
+                                    <div class="w-8 h-8 rounded-lg bg-copper-500/15 border border-copper-500/40 text-copper-400 flex items-center justify-center shrink-0 font-mono text-xs font-bold">01</div>
+                                    <div>
+                                        <h4 class="font-semibold text-white text-base">Proven, Reliable Tools</h4>
+                                        <p class="text-sm text-slate-300 mt-1">We recommend battle-tested open-source platforms with strong track records—never experimental gadgets that create headaches later.</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex gap-4">
+                                    <div class="w-8 h-8 rounded-lg bg-copper-500/15 border border-copper-500/40 text-copper-400 flex items-center justify-center shrink-0 font-mono text-xs font-bold">02</div>
+                                    <div>
+                                        <h4 class="font-semibold text-white text-base">Direct Principal Accountability</h4>
+                                        <p class="text-sm text-slate-300 mt-1">You work directly with the consultant planning and building your setup.</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex gap-4">
+                                    <div class="w-8 h-8 rounded-lg bg-copper-500/15 border border-copper-500/40 text-copper-400 flex items-center justify-center shrink-0 font-mono text-xs font-bold">03</div>
+                                    <div>
+                                        <h4 class="font-semibold text-white text-base">Local On-Site &amp; Remote Delivery</h4>
+                                        <p class="text-sm text-slate-300 mt-1">Available for in-person office assessments, server setup, and leadership walkthroughs across Raleigh, Durham, Cary, and Chapel Hill.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             7. INTERACTIVE CONTACT / CONSULTATION REQUEST FORM
+             Wired to Cloudflare Worker endpoint (https://contact.plantedrockconsulting.com)
+             with client-side validation and mailto fallback.
+        ====================================================================== -->
+        <section id="contact" class="py-20 sm:py-28 bg-sandstone-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                    
+                    <!-- Left Column: Raleigh Service Area & Direct Contact Details -->
+                    <div class="lg:col-span-5 space-y-8">
+                        <div>
+                            <span class="text-xs font-mono font-semibold uppercase tracking-widest text-copper-600">Start a Conversation</span>
+                            <h2 class="mt-2 font-display font-bold text-3xl sm:text-4xl text-bedrock-900 tracking-tight">
+                                Schedule a Discovery Consultation
+                            </h2>
+                            <p class="mt-4 text-slate-600 text-lg leading-relaxed">
+                                Looking to cut recurring software costs, set up an on-premises or hybrid cloud system, or get an honest second opinion on your IT setup? Tell us a little about your business.
+                            </p>
+                        </div>
+
+                        <!-- Contact Details Card -->
+                        <div class="bg-white rounded-2xl p-6 sm:p-8 border border-sandstone-200 shadow-sm space-y-6">
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-xl bg-pine-50 border border-pine-100 text-pine-800 flex items-center justify-center shrink-0">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                                </div>
+                                <div>
+                                    <h3 class="font-display font-bold text-bedrock-900 text-base">Service Area</h3>
+                                    <p class="text-sm text-slate-600 mt-1">
+                                        Raleigh, Durham, Chapel Hill, Cary, Morrisville &amp; Research Triangle Park (RTP), NC
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-xl bg-pine-50 border border-pine-100 text-pine-800 flex items-center justify-center shrink-0">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                                </div>
+                                <div>
+                                    <h3 class="font-display font-bold text-bedrock-900 text-base">Direct Email</h3>
+                                    <p class="text-sm text-slate-600 mt-1">
+                                        <a href="mailto:hello@plantedrockconsulting.com" class="text-pine-800 font-semibold hover:underline">hello@plantedrockconsulting.com</a>
+                                    </p>
+                                    <p class="text-xs text-slate-500 mt-0.5">Typical response within 1 business day</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-xl bg-pine-50 border border-pine-100 text-pine-800 flex items-center justify-center shrink-0">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.95.68l1.5 4.5a1 1 0 01-.27 1.04l-2.12 2.12a11.04 11.04 0 005.32 5.32l2.12-2.12a1 1 0 011.04-.27l4.5 1.5a1 1 0 01.68.95V20a2 2 0 01-2 2h-1C10.82 22 3 14.18 3 5V5z"/></svg>
+                                </div>
+                                <div>
+                                    <h3 class="font-display font-bold text-bedrock-900 text-base">Direct Phone</h3>
+                                    <p class="text-sm text-slate-600 mt-1">
+                                        <a href="tel:+19192899423" class="text-pine-800 font-semibold hover:underline">(919) 289-9423</a>
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-xl bg-pine-50 border border-pine-100 text-pine-800 flex items-center justify-center shrink-0">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                </div>
+                                <div>
+                                    <h3 class="font-display font-bold text-bedrock-900 text-base">Initial Discovery Call</h3>
+                                    <p class="text-sm text-slate-600 mt-1">
+                                        Complimentary 30-minute conversation in plain English—no tech jargon and zero high-pressure sales pitch.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Interactive Consultation Form -->
+                    <div class="lg:col-span-7">
+                        <div class="bg-white rounded-2xl p-6 sm:p-10 border border-sandstone-200 shadow-sm">
+                            
+                            <form id="consultation-form" action="https://contact.plantedrockconsulting.com" method="POST" novalidate class="space-y-6">
+                                <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                    <!-- Name Field -->
+                                    <div>
+                                        <label for="full-name" class="block text-sm font-semibold text-bedrock-900 mb-2">
+                                            Full Name <span class="text-rose-600">*</span>
+                                        </label>
+                                        <input type="text" id="full-name" name="name" required placeholder="Alex Morgan"
+                                            class="w-full px-4 py-3 rounded-xl border border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-pine-800 focus:border-pine-800 transition-all">
+                                        <p id="error-name" class="hidden text-xs text-rose-600 mt-1.5">Please enter your full name.</p>
+                                    </div>
+
+                                    <!-- Company Field -->
+                                    <div>
+                                        <label for="company" class="block text-sm font-semibold text-bedrock-900 mb-2">
+                                            Company / Organization <span class="text-rose-600">*</span>
+                                        </label>
+                                        <input type="text" id="company" name="company" required placeholder="Oak City Design Group"
+                                            class="w-full px-4 py-3 rounded-xl border border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-pine-800 focus:border-pine-800 transition-all">
+                                        <p id="error-company" class="hidden text-xs text-rose-600 mt-1.5">Please enter your company or organization name.</p>
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                    <!-- Work Email Field -->
+                                    <div>
+                                        <label for="email" class="block text-sm font-semibold text-bedrock-900 mb-2">
+                                            Work Email <span class="text-rose-600">*</span>
+                                        </label>
+                                        <input type="email" id="email" name="email" required placeholder="alex@company.com"
+                                            class="w-full px-4 py-3 rounded-xl border border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-pine-800 focus:border-pine-800 transition-all">
+                                        <p id="error-email" class="hidden text-xs text-rose-600 mt-1.5">Please enter a valid email address.</p>
+                                    </div>
+
+                                    <!-- Primary Area of Interest Dropdown -->
+                                    <div>
+                                        <label for="interest" class="block text-sm font-semibold text-bedrock-900 mb-2">
+                                            How Can We Help?
+                                        </label>
+                                        <select id="interest" name="interest"
+                                            class="w-full px-4 py-3 rounded-xl border border-slate-300 text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-pine-800 focus:border-pine-800 transition-all">
+                                            <option value="Open-Source Business Systems & Modernization">Open-Source Business Systems &amp; Modernization</option>
+                                            <option value="On-Premises & Hybrid Cloud Architecture">On-Premises &amp; Hybrid Cloud Architecture</option>
+                                            <option value="Software Spend Audits & Migration Roadmaps">Software Spend Audits &amp; Migration Roadmaps</option>
+                                            <option value="Security Hardening & Disaster Recovery Setup">Security Hardening &amp; Disaster Recovery Setup</option>
+                                            <option value="General IT Project Inquiry">General IT Project Inquiry</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <!-- Project Context / Message -->
+                                <div>
+                                    <label for="message" class="block text-sm font-semibold text-bedrock-900 mb-2">
+                                        Tell Us About Your Project or Goals <span class="text-rose-600">*</span>
+                                    </label>
+                                    <textarea id="message" name="message" rows="4" required placeholder="Briefly share your team size, what tools or servers you use today, and what you'd like to improve..."
+                                        class="w-full px-4 py-3 rounded-xl border border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-pine-800 focus:border-pine-800 transition-all"></textarea>
+                                    <p id="error-message" class="hidden text-xs text-rose-600 mt-1.5">Please share a brief note about your project or inquiry.</p>
+                                </div>
+
+                                <!-- Submit Button -->
+                                <div class="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                                    <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 text-base font-semibold text-white bg-pine-800 hover:bg-pine-700 rounded-xl shadow-sm transition-all">
+                                        Request Consultation
+                                        <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </form>
+
+                            <!-- Confirmation State (Hidden until valid submission) -->
+                            <div id="form-confirmation" class="hidden py-8 text-center space-y-4" role="status" aria-live="polite">
+                                <div class="w-14 h-14 rounded-2xl bg-pine-50 border border-pine-100 text-pine-800 flex items-center justify-center mx-auto">
+                                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                    </svg>
+                                </div>
+                                <h3 class="font-display font-bold text-2xl text-bedrock-900">Consultation Request Sent</h3>
+                                <p id="confirmation-summary" class="text-slate-600 max-w-md mx-auto leading-relaxed">
+                                    Thank you for reaching out to Planted Rock Consulting, LLC. We will review your inquiry and follow up within one business day.
+                                </p>
+                                <div class="pt-4 flex flex-wrap justify-center gap-3">
+                                    <a id="mailto-fallback-link" href="mailto:hello@plantedrockconsulting.com" class="px-5 py-2.5 text-sm font-semibold text-white bg-copper-500 hover:bg-copper-600 rounded-xl transition-all">
+                                        Send via Email Client
+                                    </a>
+                                    <button type="button" id="reset-form-btn" class="px-5 py-2.5 text-sm font-semibold text-bedrock-900 bg-sandstone-100 hover:bg-sandstone-200 border border-sandstone-200 rounded-xl transition-all">
+                                        Submit Another Inquiry
+                                    </button>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- =====================================================================
+         8. CLEAN FOOTER
+    ====================================================================== -->
+    <footer class="bg-bedrock-950 text-slate-400 border-t border-bedrock-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-8 pb-10 border-b border-bedrock-900">
+                
+                <!-- Footer Brand -->
+                <div class="space-y-2">
+                    <div class="flex items-center gap-2.5 text-white">
+                        <span class="w-2.5 h-2.5 rounded-full bg-copper-500"></span>
+                        <span class="font-display font-bold text-lg tracking-tight">Planted Rock Consulting, LLC</span>
+                    </div>
+                    <p class="text-sm text-slate-400 max-w-md">
+                        Open-source IT, on-premises and hybrid cloud architecture, and data ownership consulting for small and midsize businesses across Raleigh, Durham, Chapel Hill, and RTP, NC.
+                    </p>
+                </div>
+
+                <!-- Quick Navigation Links -->
+                <div class="flex flex-wrap gap-6 text-sm font-medium">
+                    <a href="#services" class="hover:text-white transition-colors">Services</a>
+                    <a href="#ownership" class="hover:text-white transition-colors">Why Own Your IT</a>
+                    <a href="#approach" class="hover:text-white transition-colors">How We Work</a>
+                    <a href="#about" class="hover:text-white transition-colors">About</a>
+                    <a href="#contact" class="hover:text-white transition-colors">Contact</a>
+                </div>
+            </div>
+
+            <!-- Bottom Legal & Domain Bar -->
+            <div class="pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-500">
+                <p>&copy; 2026 Planted Rock Consulting, LLC. All rights reserved. Raleigh, North Carolina.</p>
+                <div class="flex flex-wrap items-center justify-center gap-4 font-mono">
+                    <a href="mailto:hello@plantedrockconsulting.com" class="hover:text-slate-300 transition-colors">hello@plantedrockconsulting.com</a>
+                    <span>•</span>
+                    <a href="https://plantedrockconsulting.com" class="hover:text-slate-300 transition-colors">plantedrockconsulting.com</a>
+                    <span>•</span>
+                    <a href="tel:+19192899423" class="hover:text-slate-300 transition-colors">(919) 289-9423</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         VANILLA JAVASCRIPT INTERACTIVITY
+    ====================================================================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // 1. Mobile Navigation Drawer Toggle
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const iconOpen = document.getElementById('menu-icon-open');
+            const iconClose = document.getElementById('menu-icon-close');
+            const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+            function toggleMobileMenu() {
+                const isExpanded = mobileMenuBtn.getAttribute('aria-expanded') === 'true';
+                mobileMenuBtn.setAttribute('aria-expanded', !isExpanded);
+                mobileMenu.classList.toggle('hidden');
+                iconOpen.classList.toggle('hidden');
+                iconClose.classList.toggle('hidden');
+            }
+
+            if (mobileMenuBtn) {
+                mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+            }
+
+            mobileNavLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    if (!mobileMenu.classList.contains('hidden')) {
+                        toggleMobileMenu();
+                    }
+                });
+            });
+
+            // 2. Interactive 'Why Data Ownership & Open Source Matter' Comparison Filter
+            const compTabs = document.querySelectorAll('.comp-tab');
+            const compRows = document.querySelectorAll('.comp-row');
+
+            compTabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const selectedFilter = tab.getAttribute('data-filter');
+
+                    compTabs.forEach(btn => {
+                        btn.classList.remove('active', 'bg-bedrock-900', 'text-white', 'shadow-sm');
+                        btn.classList.add('bg-white', 'text-slate-700', 'border', 'border-sandstone-200');
+                    });
+                    tab.classList.add('active', 'bg-bedrock-900', 'text-white', 'shadow-sm');
+                    tab.classList.remove('bg-white', 'text-slate-700', 'border', 'border-sandstone-200');
+
+                    compRows.forEach(row => {
+                        const rowDimension = row.getAttribute('data-dimension');
+                        if (selectedFilter === 'all' || rowDimension === selectedFilter) {
+                            row.classList.remove('hidden');
+                        } else {
+                            row.classList.add('hidden');
+                        }
+                    });
+                });
+            });
+
+            // 3. Consultation Form Client-Side Validation & Cloudflare Worker Handler
+            const form = document.getElementById('consultation-form');
+            const confirmationBox = document.getElementById('form-confirmation');
+            const confirmationSummary = document.getElementById('confirmation-summary');
+            const mailtoFallbackLink = document.getElementById('mailto-fallback-link');
+            const resetFormBtn = document.getElementById('reset-form-btn');
+
+            const nameInput = document.getElementById('full-name');
+            const companyInput = document.getElementById('company');
+            const emailInput = document.getElementById('email');
+            const interestInput = document.getElementById('interest');
+            const messageInput = document.getElementById('message');
+
+            const errorName = document.getElementById('error-name');
+            const errorCompany = document.getElementById('error-company');
+            const errorEmail = document.getElementById('error-email');
+            const errorMessage = document.getElementById('error-message');
+
+            function isValidEmail(email) {
+                return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+            }
+
+            function setFieldError(inputEl, errorEl, hasError) {
+                if (hasError) {
+                    inputEl.classList.add('border-rose-500', 'focus:ring-rose-500');
+                    inputEl.classList.remove('border-slate-300', 'focus:ring-pine-800');
+                    errorEl.classList.remove('hidden');
+                } else {
+                    inputEl.classList.remove('border-rose-500', 'focus:ring-rose-500');
+                    inputEl.classList.add('border-slate-300', 'focus:ring-pine-800');
+                    errorEl.classList.add('hidden');
+                }
+            }
+
+            if (form) {
+                form.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+
+                    const nameVal = nameInput.value.trim();
+                    const companyVal = companyInput.value.trim();
+                    const emailVal = emailInput.value.trim();
+                    const interestVal = interestInput.value;
+                    const messageVal = messageInput.value.trim();
+
+                    const nameInvalid = nameVal.length === 0;
+                    const companyInvalid = companyVal.length === 0;
+                    const emailInvalid = !isValidEmail(emailVal);
+                    const messageInvalid = messageVal.length === 0;
+
+                    setFieldError(nameInput, errorName, nameInvalid);
+                    setFieldError(companyInput, errorCompany, companyInvalid);
+                    setFieldError(emailInput, errorEmail, emailInvalid);
+                    setFieldError(messageInput, errorMessage, messageInvalid);
+
+                    if (nameInvalid || companyInvalid || emailInvalid || messageInvalid) {
+                        return;
+                    }
+
+                    // Keep mailto fallback populated in case of network interruption
+                    const subject = encodeURIComponent(`[Consultation Inquiry] ${companyVal} — ${interestVal}`);
+                    const body = encodeURIComponent(
+                        `Name: ${nameVal}\nCompany: ${companyVal}\nWork Email: ${emailVal}\nArea of Interest: ${interestVal}\n\nProject Details:\n${messageVal}`
+                    );
+                    if (mailtoFallbackLink) {
+                        mailtoFallbackLink.href = `mailto:hello@plantedrockconsulting.com?subject=${subject}&body=${body}`;
+                    }
+
+                    const submitBtn = form.querySelector('button[type="submit"]');
+                    const originalBtnText = submitBtn ? submitBtn.textContent : 'Request Consultation';
+                    if (submitBtn) {
+                        submitBtn.disabled = true;
+                        submitBtn.textContent = 'Sending...';
+                    }
+
+                    try {
+                        const endpoint = form.getAttribute('action') || 'https://contact.plantedrockconsulting.com';
+                        const response = await fetch(endpoint, {
+                            method: 'POST',
+                            body: new FormData(form),
+                            headers: { 'Accept': 'application/json' }
+                        });
+
+                        if (!response.ok) {
+                            throw new Error(`Worker responded with status ${response.status}`);
+                        }
+
+                        // Hide fallback button on successful server delivery
+                        if (mailtoFallbackLink) {
+                            mailtoFallbackLink.classList.add('hidden');
+                        }
+
+                        confirmationSummary.textContent = `Thank you, ${nameVal} (${companyVal}). Your inquiry regarding "${interestVal}" has been received. We will follow up with you at ${emailVal} within one business day.`;
+
+                        form.classList.add('hidden');
+                        confirmationBox.classList.remove('hidden');
+                    } catch (err) {
+                        // Show confirmation card with mailto fallback button if Worker request fails
+                        if (mailtoFallbackLink) {
+                            mailtoFallbackLink.classList.remove('hidden');
+                        }
+
+                        confirmationSummary.textContent = `We couldn't reach the submission server automatically, ${nameVal}. Click the button below to send your inquiry directly via your email client.`;
+
+                        form.classList.add('hidden');
+                        confirmationBox.classList.remove('hidden');
+                    } finally {
+                        if (submitBtn) {
+                            submitBtn.disabled = false;
+                            submitBtn.textContent = originalBtnText;
+                        }
+                    }
+                });
+            }
+
+            if (resetFormBtn) {
+                resetFormBtn.addEventListener('click', () => {
+                    form.reset();
+                    confirmationBox.classList.add('hidden');
+                    form.classList.remove('hidden');
+                });
+            }
+        });
+    </script>
+</body>
+</html>
